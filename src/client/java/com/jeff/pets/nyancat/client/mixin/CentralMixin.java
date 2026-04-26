@@ -38,7 +38,7 @@ public class CentralMixin {
         Central.summonPet();
     }
 
-    @Inject(at = @At("HEAD"), method = "lambda$createSummonCommand$1", cancellable = true)
+    @Inject(at = @At("HEAD"), method = "lambda$createPetSpeciesCommand$1", cancellable = true)
     private static void createSummonCommand(CommandContext<FabricClientCommandSource> context, CallbackInfoReturnable<Integer> cir) {
         String species = StringArgumentType.getString(context, "species");
         if (Objects.equals(species, NYAN_CAT_VALUE_NO_SPACES) || Objects.equals(species, NYAN_CAT_VALUE)) {
@@ -60,7 +60,7 @@ public class CentralMixin {
         Utils.despawnEntity(nyanCat);
     }
 
-    @Inject(at = @At("HEAD"), method = "lambda$createNameCommand$1")
+    @Inject(at = @At("HEAD"), method = "lambda$createPetNameCommand$1")
     private static void init(CommandContext<?> context, CallbackInfoReturnable<Integer> cir) {
 
         String name = StringArgumentType.getString(context, "name");
@@ -71,8 +71,6 @@ public class CentralMixin {
 
     @Inject(at = @At("HEAD"), method = "refreshPetNames")
     private static void refreshPetNames(CallbackInfo ci) {
-        if (Utils.checkName(NYAN_CAT_VALUE, nyanCat, NYAN_CAT_CONFIG.nyanCatName)) {
-            nyanCat.setName(NYAN_CAT_CONFIG.nyanCatName);
-        }
+        Utils.checkName(NYAN_CAT_VALUE, nyanCat, NYAN_CAT_CONFIG.nyanCatName);
     }
 }
